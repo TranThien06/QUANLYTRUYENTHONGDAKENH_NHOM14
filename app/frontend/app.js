@@ -232,12 +232,14 @@ $('#account-button').onclick = () => {
 $('#close-account').onclick = () => $('#account-dialog').close();
 $('#logout-button').onclick = async () => { try { await api('/auth/logout', { method: 'POST' }); clearSession(); notify('Đã đăng xuất.'); } catch (error) { notify(error.message); } };
 document.getElementById('auth-form').addEventListener('submit', async function (event) {
+  // Gửi thông tin qua API để trang không tải lại.
   event.preventDefault();
 
   const loginForm = event.currentTarget;
   const loginButton = document.getElementById('login-button');
   const loginError = document.getElementById('auth-error');
 
+  // Chặn gửi thêm yêu cầu khi lần đăng nhập trước còn đang xử lý.
   if (loginButton.disabled) return;
 
   loginButton.disabled = true;
@@ -248,21 +250,26 @@ document.getElementById('auth-form').addEventListener('submit', async function (
     const email = loginForm.elements.email.value.trim();
     const password = loginForm.elements.password.value;
 
+    // Gửi email và mật khẩu, rồi chờ kết quả đăng nhập.
     const auth = await api('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password })
     });
 
+    // Giữ token để gọi API và đọc lại khi tải lại trang trong cùng tab.
     state.token = auth.access_token;
     sessionStorage.setItem('mintspace-token', state.token);
 
+    // Đóng form và tải giao diện cho tài khoản vừa đăng nhập.
     loginForm.reset();
     document.getElementById('auth-dialog').close();
     load(auth.user);
   } catch (error) {
+    // Hiện lỗi ngay trên form để người dùng có thể thử lại.
     loginError.textContent = error.message;
     loginError.hidden = false;
   } finally {
+    // Đặt lại nút sau mỗi lần thử, kể cả khi đăng nhập thất bại.
     loginButton.disabled = false;
     loginButton.textContent = 'Đăng nhập';
   }
