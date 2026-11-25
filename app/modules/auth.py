@@ -234,42 +234,71 @@ def reset(data: ResetInput):
 @router.post("/auth/login")
 def login(data: LoginInput):
     result = None
+
     with transaction() as db:
-        user = db.one("SELECT * FROM users WHERE email=%s FOR UPDATE", (str(data.email),))
-        available = (
-            user
-            and user["status"] == "active"
-            and (not user["locked_until"] or user["locked_until"] <= now())
+        user = db.one(
+            "SELECT * FROM users WHERE email=%s FOR UPDATE",
+            (str(data.email),),
         )
-        if available:
-            if verify_password(data.password, user["password_hash"]):
-                raw = token()
-                db.execute(
-                    "UPDATE users SET failed_login_attempts=0,locked_until=NULL,last_login_at=UTC_TIMESTAMP() WHERE user_id=%s",
-                    (user["user_id"],),
-                )
-                db.insert(
-                    "auth_sessions",
-                    {
-                        "user_id": user["user_id"],
-                        "token_hash": hash_token(raw),
-                        "expires_at": now() + timedelta(days=7),
-                    },
-                )
-                result = {
-                    "message": "Đăng nhập thành công",
-                    "access_token": raw,
-                    "token_type": "Bearer",
-                    "expires_in": 604800,
-                    "user": {k: user[k] for k in ("user_id", "email", "full_name")},
-                }
-            else:
-                db.execute(
-                    "UPDATE users SET failed_login_attempts=failed_login_attempts+1,locked_until=IF(failed_login_attempts>=5,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 15 MINUTE),NULL) WHERE user_id=%s",
-                    (user["user_id"],),
-                )
-    # Commit bộ đếm sai trước khi trả lỗi, không rollback nó.
-    check(result, 401, "INVALID_CREDENTIALS", "Thông tin đăng nhập không hợp lệ hoặc tài khoản chưa khả dụng")
+
+        if user and user["status"] == "active":
+            locked_until = user["locked_until"]
+            if not locked_until or locked_until <= now():
+                user_id = user["user_id"]
+                password_is_correct = verify_password(data.password, user["password_hash"])
+                if not password_is_correct:
+                    db.execute(
+                        """
+                        UPDATE users
+                        SET failed_login_attempts = failed_login_attempts + 1,
+                            locked_until = IF(
+                                failed_login_attempts >= 5,
+                                DATE_ADD(UTC_TIMESTAMP(), INTERVAL 15 MINUTE),
+                                NULL
+                            )
+                        WHERE user_id = %s
+                        """,
+                        (user_id,),
+                    )
+                else:
+                    access_token = token()
+                    db.execute(
+                        """
+                        UPDATE users
+                        SET failed_login_attempts = 0,
+                            locked_until = NULL,
+                            last_login_at = UTC_TIMESTAMP()
+                        WHERE user_id = %s
+                        """,
+                        (user_id,),
+                    )
+                    db.insert(
+                        "auth_sessions",
+                        {
+                            "user_id": user_id,
+                            "token_hash": hash_token(access_token),
+                            "expires_at": now() + timedelta(days=7),
+                        },
+                    )
+                    result = {
+                        "message": "Đăng nhập thành công",
+                        "access_token": access_token,
+                        "token_type": "Bearer",
+                        "expires_in": 604800,
+                        "user": {
+                            "user_id": user_id,
+                            "email": user["email"],
+                            "full_name": user["full_name"],
+                        },
+                    }
+
+    # Lưu bộ đếm nhập sai trước khi trả lỗi 401.
+    check(
+        result,
+        401,
+        "INVALID_CREDENTIALS",
+        "Thông tin đăng nhập không hợp lệ hoặc tài khoản chưa khả dụng",
+    )
     return ok(result)
 
 
