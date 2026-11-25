@@ -231,15 +231,41 @@ $('#account-button').onclick = () => {
 };
 $('#close-account').onclick = () => $('#account-dialog').close();
 $('#logout-button').onclick = async () => { try { await api('/auth/logout', { method: 'POST' }); clearSession(); notify('Đã đăng xuất.'); } catch (error) { notify(error.message); } };
-$('#auth-form').addEventListener('submit', async event => {
+document.getElementById('auth-form').addEventListener('submit', async function (event) {
   event.preventDefault();
-  if ($('#login-button').disabled) return;
-  $('#login-button').disabled = true; $('#login-button').textContent = 'Đang đăng nhập…'; $('#auth-error').hidden = true;
+
+  const loginForm = event.currentTarget;
+  const loginButton = document.getElementById('login-button');
+  const loginError = document.getElementById('auth-error');
+
+  if (loginButton.disabled) return;
+
+  loginButton.disabled = true;
+  loginButton.textContent = 'Đang đăng nhập…';
+  loginError.hidden = true;
+
   try {
-    const auth = await api('/auth/login', { method: 'POST', body: JSON.stringify({ email: event.target.elements.email.value.trim(), password: event.target.elements.password.value }) });
-    state.token = auth.access_token; sessionStorage.setItem('mintspace-token', state.token); event.target.reset(); $('#auth-dialog').close(); load(auth.user);
-  } catch (error) { $('#auth-error').textContent = error.message; $('#auth-error').hidden = false; }
-  finally { $('#login-button').disabled = false; $('#login-button').textContent = 'Đăng nhập'; }
+    const email = loginForm.elements.email.value.trim();
+    const password = loginForm.elements.password.value;
+
+    const auth = await api('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+
+    state.token = auth.access_token;
+    sessionStorage.setItem('mintspace-token', state.token);
+
+    loginForm.reset();
+    document.getElementById('auth-dialog').close();
+    load(auth.user);
+  } catch (error) {
+    loginError.textContent = error.message;
+    loginError.hidden = false;
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = 'Đăng nhập';
+  }
 });
 let registering = false;
 function openRegister() {
