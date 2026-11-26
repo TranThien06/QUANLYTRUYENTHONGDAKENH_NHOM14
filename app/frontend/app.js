@@ -193,30 +193,81 @@ async function openWorkspace(id) {
 }
 $('#workspace-dialog').addEventListener('close', () => { detailRequest++; });
 form.addEventListener('submit', async event => {
-  event.preventDefault(); if (state.busy || !state.canEdit) return;
+  event.preventDefault();
+  if (state.busy || !state.canEdit) return;
+
   resetErrors();
-  const values = Object.fromEntries(workspaceFields.map(key => [key, form.elements[key].value.trim()]));
+  const values = {};
+  for (const key of workspaceFields) {
+    values[key] = form.elements[key].value.trim();
+  }
+
   const errors = {};
   if (!values.name) errors.name = 'Vui lòng nhập tên workspace.';
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.slug)) errors.slug = 'Nhập đường dẫn gồm chữ thường không dấu, số và dấu gạch ngang.';
-  if (values.logo_url) { try { const url = new URL(values.logo_url); if (!['http:', 'https:'].includes(url.protocol)) throw new Error(); } catch { errors.logo_url = 'Nhập đường dẫn bắt đầu bằng http:// hoặc https://.'; } }
-  for (const [key, text] of Object.entries(errors)) { $('#' + key + '-error').textContent = text; form.elements[key].setAttribute('aria-invalid', 'true'); }
-  if (Object.keys(errors).length) { form.elements[Object.keys(errors)[0]].focus(); return; }
-  state.busy = true; const id = state.editing;
-  $('#save-button').disabled = true; $('#save-button').textContent = 'Đang lưu…'; $('#workspace-fields').disabled = true;
-  $('#cancel-dialog').disabled = true; $('#close-dialog').disabled = true;
+  if (values.logo_url) {
+    try {
+      const url = new URL(values.logo_url);
+      if (!['http:', 'https:'].includes(url.protocol)) throw new Error();
+    } catch {
+      errors.logo_url = 'Nhập đường dẫn bắt đầu bằng http:// hoặc https://.';
+    }
+  }
+  for (const [key, text] of Object.entries(errors)) {
+    $('#' + key + '-error').textContent = text;
+    form.elements[key].setAttribute('aria-invalid', 'true');
+  }
+  const firstInvalidField = Object.keys(errors)[0];
+  if (firstInvalidField) {
+    form.elements[firstInvalidField].focus();
+    return;
+  }
+
+  state.busy = true;
+  const id = state.editing;
+  $('#save-button').disabled = true;
+  $('#save-button').textContent = 'Đang lưu…';
+  $('#workspace-fields').disabled = true;
+  $('#cancel-dialog').disabled = true;
+  $('#close-dialog').disabled = true;
   try {
-    const saved = await api(id ? '/workspaces/' + id : '/workspaces', { method: id ? 'PATCH' : 'POST', body: JSON.stringify({ ...values, logo_url: values.logo_url || null }) });
+    const path = id ? '/workspaces/' + id : '/workspaces';
+    const saved = await api(path, {
+      method: id ? 'PATCH' : 'POST',
+      body: JSON.stringify({ ...values, logo_url: values.logo_url || null })
+    });
     const previous = state.workspaces.find(w => w.workspace_id === saved.workspace_id);
-    if (previous) Object.assign(previous, saved); else state.workspaces.push({ ...saved, role: 'admin' });
-    $('#search').value = ''; render(); $('#workspace-dialog').close(); notify(id ? 'Đã lưu thay đổi workspace.' : 'Đã tạo workspace thành công.');
+    if (previous) {
+      Object.assign(previous, saved);
+    } else {
+      state.workspaces.push({ ...saved, role: 'admin' });
+    }
+    $('#search').value = '';
+    render();
+    $('#workspace-dialog').close();
+    notify(id ? 'Đã lưu thay đổi workspace.' : 'Đã tạo workspace thành công.');
   } catch (error) {
     formError(error.message);
-    if ([403, 404].includes(error.status)) { state.canEdit = false; $('#permission-notice').hidden = false; $('#permission-notice').textContent = 'Bạn không còn quyền cập nhật workspace này. Vui lòng tải lại danh sách.'; }
-    if (error.details) for (const detail of error.details) { const key = detail.loc?.at(-1); if (workspaceFields.includes(key)) { $('#' + key + '-error').textContent = 'Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.'; form.elements[key].setAttribute('aria-invalid', 'true'); } }
+    if ([403, 404].includes(error.status)) {
+      state.canEdit = false;
+      $('#permission-notice').hidden = false;
+      $('#permission-notice').textContent = 'Bạn không còn quyền cập nhật workspace này. Vui lòng tải lại danh sách.';
+    }
+    if (error.details) {
+      for (const detail of error.details) {
+        const key = detail.loc?.at(-1);
+        if (!workspaceFields.includes(key)) continue;
+        $('#' + key + '-error').textContent = 'Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.';
+        form.elements[key].setAttribute('aria-invalid', 'true');
+      }
+    }
   } finally {
-    state.busy = false; $('#workspace-fields').disabled = !state.canEdit; $('#save-button').disabled = !state.canEdit;
-    $('#save-button').textContent = id ? 'Lưu thay đổi' : 'Tạo workspace'; $('#cancel-dialog').disabled = false; $('#close-dialog').disabled = false;
+    state.busy = false;
+    $('#workspace-fields').disabled = !state.canEdit;
+    $('#save-button').disabled = !state.canEdit;
+    $('#save-button').textContent = id ? 'Lưu thay đổi' : 'Tạo workspace';
+    $('#cancel-dialog').disabled = false;
+    $('#close-dialog').disabled = false;
   }
 });
 $('#workspace-dialog').addEventListener('cancel', event => { if (state.busy) event.preventDefault(); });

@@ -95,12 +95,14 @@ def list_workspaces(paging: Pagination = Depends(), user=Depends(current_user)):
 
 @router.post("/workspaces", status_code=201)
 def create_workspace(data: WorkspaceInput, request: Request, user=Depends(current_user)):
+    workspace_values = data.model_dump()
+    owner_id = user["user_id"]
     with transaction() as db:
-        ws_id = db.insert("workspaces", {**data.model_dump(), "owner_id": user["user_id"]})
+        ws_id = db.insert("workspaces", {**workspace_values, "owner_id": owner_id})
         role = role_by_code(db, "admin")
         db.insert(
             "workspace_members",
-            {"workspace_id": ws_id, "user_id": user["user_id"], "role_id": role["role_id"]},
+            {"workspace_id": ws_id, "user_id": owner_id, "role_id": role["role_id"]},
         )
         for key in ("require_approval", "allow_self_approval"):
             db.insert(
@@ -109,12 +111,13 @@ def create_workspace(data: WorkspaceInput, request: Request, user=Depends(curren
                     "workspace_id": ws_id,
                     "setting_key": key,
                     "setting_value": "false",
-                    "updated_by": user["user_id"],
+                    "updated_by": owner_id,
                 },
             )
         request.state.workspace_id = ws_id
-        audit(db, request, "workspace.create", "workspace", ws_id, new=data.model_dump())
-        return ok(db.one("SELECT * FROM workspaces WHERE workspace_id=%s", (ws_id,)))
+        audit(db, request, "workspace.create", "workspace", ws_id, new=workspace_values)
+        created_workspace = db.one("SELECT * FROM workspaces WHERE workspace_id=%s", (ws_id,))
+        return ok(created_workspace)
 
 
 @router.get("/workspaces/{workspace_id}", dependencies=[Depends(workspace())])
@@ -147,18 +150,22 @@ def my_workspace_permissions(workspace_id: Id, member=Depends(workspace()), incl
 @router.patch("/workspaces/{workspace_id}", dependencies=[Depends(workspace("workspace.manage"))])
 def update_workspace(workspace_id: Id, data: WorkspaceUpdate, request: Request):
     values = data.model_dump(exclude_unset=True)
+    has_required_values = all(
+        value is not None for key, value in values.items() if key != "logo_url"
+    )
     check(
-        all(v is not None for k, v in values.items() if k != "logo_url"),
+        has_required_values,
         422,
         "INVALID_INPUT",
         "Không được để trống tên/slug/múi giờ",
     )
     with transaction() as db:
-        old, _ = lock_workspace(db, request, "workspace.manage")
+        old_workspace, _ = lock_workspace(db, request, "workspace.manage")
         for key, value in values.items():
             db.execute(f"UPDATE workspaces SET {key}=%s WHERE workspace_id=%s", (value, workspace_id))
-        audit(db, request, "workspace.update", "workspace", workspace_id, old, values)
-        return ok(db.one("SELECT * FROM workspaces WHERE workspace_id=%s", (workspace_id,)))
+        audit(db, request, "workspace.update", "workspace", workspace_id, old_workspace, values)
+        updated_workspace = db.one("SELECT * FROM workspaces WHERE workspace_id=%s", (workspace_id,))
+        return ok(updated_workspace)
 
 
 @router.get("/workspaces/{workspace_id}/members", dependencies=[Depends(workspace())])
