@@ -99,17 +99,23 @@ async function loadChannels() {
   $('#channel-list').setAttribute('aria-busy', 'true');
   $('#refresh-channels').disabled = true;
   try {
-    const path = channelListPath(workspaceId, page, $('#channel-search').value.trim(),
-      $('#channel-platform').value, $('#channel-status').value);
-    const { rows, has_next: hasNext } = await readPrefetched(path);
+    const search = $('#channel-search').value.trim();
+    const platform = $('#channel-platform').value;
+    const status = $('#channel-status').value;
+    const path = channelListPath(workspaceId, page, search, platform, status);
+    const result = await readPrefetched(path);
+    const rows = result.rows;
+    const hasNext = result.has_next;
+
     if (version !== channelsState.version || !$('#channels-dialog').open) return;
     if (!rows.length && page > 1) {
       channelsState.page--;
       return loadChannels();
     }
     channelsState.rows = rows;
-    $('#channel-pagination').hidden = page === 1 && !hasNext;
-    $('#channel-prev').disabled = page === 1;
+    const isFirstPage = page === 1;
+    $('#channel-pagination').hidden = isFirstPage && !hasNext;
+    $('#channel-prev').disabled = isFirstPage;
     $('#channel-next').disabled = !hasNext;
     $('#channel-page').textContent = `Trang ${page}`;
     renderChannels();

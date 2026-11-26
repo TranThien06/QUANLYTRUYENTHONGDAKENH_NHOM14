@@ -76,20 +76,26 @@ def list_accounts(
     q: Annotated[str, Query(max_length=255)] = "",
     include_pagination: bool = False,
 ):
-    clauses, params = [], [workspace_id]
+    clauses = []
+    params = [workspace_id]
     if platform:
         clauses.append("p.code=%s")
         params.append(platform)
     if status:
         clauses.append(f"({EFFECTIVE_STATUS})=%s")
         params.append(status)
-    if q.strip():
+    search = q.strip()
+    if search:
         clauses.append(
             "LOCATE(LOWER(%s),LOWER(CONCAT_WS(' ',a.account_name,a.external_account_id,p.code)))>0"
         )
-        params.append(q.strip())
+        params.append(search)
     filters = "".join(" AND " + clause for clause in clauses)
     limit, offset = paging.sql
+    fetch_limit = limit
+    if include_pagination:
+        fetch_limit += 1
+
     with transaction() as db:
         rows = db.all(
             f"""SELECT a.*,p.code platform,t.expires_at token_expires_at,t.scopes,
@@ -97,10 +103,12 @@ def list_accounts(
             FROM social_accounts a JOIN platforms p ON p.platform_id=a.platform_id
             LEFT JOIN social_account_tokens t ON t.social_account_id=a.social_account_id
             WHERE a.workspace_id=%s{filters} ORDER BY a.social_account_id LIMIT %s OFFSET %s""",
-            (*params, limit + int(include_pagination), offset),
+            (*params, fetch_limit, offset),
         )
     if include_pagination:
-        return ok({"rows": rows[:limit], "has_next": len(rows) > limit})
+        page_rows = rows[:limit]
+        has_next = len(rows) > limit
+        return ok({"rows": page_rows, "has_next": has_next})
     return ok(rows)
 
 
