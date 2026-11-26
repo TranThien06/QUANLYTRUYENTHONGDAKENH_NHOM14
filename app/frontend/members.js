@@ -8,7 +8,12 @@ function memberButton(text, action, danger = false) {
 }
 async function allPages(path) {
   const result = [];
-  for (let page = 1; ; page++) { const rows = await readPrefetched(`${path}?limit=100&page=${page}`); result.push(...rows); if (rows.length < 100) return result; }
+  const pageSize = 100;
+  for (let page = 1; ; page++) {
+    const rows = await readPrefetched(`${path}?limit=${pageSize}&page=${page}`);
+    result.push(...rows);
+    if (rows.length < pageSize) return result;
+  }
 }
 function managesMembers() { return membersState.access?.permissions.includes('member.manage'); }
 function canManageRole(role) { return managesMembers() && (membersState.access.role === 'admin' || role !== 'admin'); }
@@ -82,13 +87,28 @@ async function refreshMembers(workspaceAccess) {
 }
 async function mutateMembers(path, method, values) {
   if (membersState.busy) return;
-  membersState.busy = true; renderMembers(); memberError('');
+  membersState.busy = true;
+  renderMembers();
+  memberError('');
+
   try {
-    await api(`/workspaces/${membersState.id}${path}`, { method, ...(values ? { body: JSON.stringify(values) } : {}) });
-    notify(path.includes('invitation') ? 'Lời mời đã được đưa vào hàng đợi gửi email.' : 'Đã lưu thay đổi thành viên.');
-    await refreshMembers(); await load();
-  } catch (error) { await refreshMembers(); memberError(error.message); }
-  finally { membersState.busy = false; renderMembers(); }
+    const options = { method };
+    if (values) options.body = JSON.stringify(values);
+    await api(`/workspaces/${membersState.id}${path}`, options);
+
+    const successMessage = path.includes('invitation')
+      ? 'Lời mời đã được đưa vào hàng đợi gửi email.'
+      : 'Đã lưu thay đổi thành viên.';
+    notify(successMessage);
+    await refreshMembers();
+    await load();
+  } catch (error) {
+    await refreshMembers();
+    memberError(error.message);
+  } finally {
+    membersState.busy = false;
+    renderMembers();
+  }
 }
 function confirmMember(text, action, unchanged = false) {
   if (unchanged) { notify('Vai trò chưa thay đổi.'); return; }
@@ -109,8 +129,13 @@ $('#members-dialog').addEventListener('close', () => { membersState.version++; }
 $('#refresh-members').onclick = () => { if (!membersState.busy) refreshMembers(); };
 $('#member-search').oninput = renderMembers;
 $('#invite-form').onsubmit = event => {
-  event.preventDefault(); if (!managesMembers() || membersState.busy) return;
-  mutateMembers('/invitations', 'POST', { email: event.target.elements.email.value.trim(), role: event.target.elements.role.value });
+  event.preventDefault();
+  if (!managesMembers() || membersState.busy) return;
+
+  const fields = event.target.elements;
+  const email = fields.email.value.trim();
+  const role = fields.role.value;
+  mutateMembers('/invitations', 'POST', { email, role });
 };
 const invitationToken = new URLSearchParams(location.search).get('token');
 if (location.pathname === '/accept-invitation' && invitationToken) $('#accept-dialog').showModal();

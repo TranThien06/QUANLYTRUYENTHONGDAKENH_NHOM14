@@ -170,15 +170,18 @@ def update_workspace(workspace_id: Id, data: WorkspaceUpdate, request: Request):
 
 @router.get("/workspaces/{workspace_id}/members", dependencies=[Depends(workspace())])
 def members(workspace_id: Id, paging: Pagination = Depends()):
+    limit, offset = paging.sql
     with transaction() as db:
-        return ok(
-            db.all(
-                """SELECT m.member_id,m.user_id,m.status,m.joined_at,r.code role,u.full_name,u.email
-            FROM workspace_members m JOIN roles r ON r.role_id=m.role_id JOIN users u ON u.user_id=m.user_id
-            WHERE m.workspace_id=%s ORDER BY m.member_id LIMIT %s OFFSET %s""",
-                (workspace_id, *paging.sql),
-            )
+        member_rows = db.all(
+            """SELECT m.member_id, m.user_id, m.status, m.joined_at, r.code role, u.full_name, u.email
+            FROM workspace_members m
+            JOIN roles r ON r.role_id=m.role_id
+            JOIN users u ON u.user_id=m.user_id
+            WHERE m.workspace_id=%s
+            ORDER BY m.member_id LIMIT %s OFFSET %s""",
+            (workspace_id, limit, offset),
         )
+        return ok(member_rows)
 
 
 def target_member(db, workspace_id, member_id):
@@ -227,20 +230,25 @@ def update_member(workspace_id: Id, member_id: Id, data: MemberUpdate, request: 
     with transaction() as db:
         ws, actor = lock_workspace(db, request)
         target = target_member(db, workspace_id, member_id)
-        role, status = data.role or target["code"], data.status or target["status"]
+        role = data.role or target["code"]
+        status = data.status or target["status"]
         protect_member(db, ws, actor, target, role, status)
+
+        role_id = role_by_code(db, role)["role_id"]
         db.execute(
             "UPDATE workspace_members SET role_id=%s,status=%s WHERE member_id=%s",
-            (role_by_code(db, role)["role_id"], status, member_id),
+            (role_id, status, member_id),
         )
+        previous_values = {"role": target["code"], "status": target["status"]}
+        updated_values = {"role": role, "status": status}
         audit(
             db,
             request,
             "member.update",
             "member",
             member_id,
-            {"role": target["code"], "status": target["status"]},
-            {"role": role, "status": status},
+            previous_values,
+            updated_values,
         )
     return ok({"member_id": member_id, "role": role, "status": status})
 
