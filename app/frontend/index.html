@@ -1,29 +1,463 @@
 <!doctype html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf3fa"><title>Orbitspace · Workspace của bạn</title><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/chrome-theme.css?v=blush-charcoal-5"><script src="/assets/app.js?v=registration" defer></script><script src="/assets/verification.js?v=registration" defer></script><script src="/assets/members.js?v=intent-prefetch" defer></script><script src="/assets/publish.js?v=intent-prefetch" defer></script><link rel="stylesheet" href="/assets/channels.css"><script src="/assets/channels.js?v=intent-prefetch" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FAF5EE"><title>OmniMedia Connect · Quản lý truyền thông đa kênh</title><link rel="icon" type="image/svg+xml" href="/assets/logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/logo-icon.png"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/chrome-theme.css?v=editorial-1"><script src="/assets/app.js?v=editorial-1" defer></script><script src="/assets/verification.js?v=editorial-1" defer></script><script src="/assets/members.js?v=intent-prefetch" defer></script><script src="/assets/publish.js?v=intent-prefetch" defer></script><link rel="stylesheet" href="/assets/channels.css?v=editorial-1"><script src="/assets/channels.js?v=intent-prefetch" defer></script></head>
 <body>
+<main class="auth-entry" id="auth-entry" aria-labelledby="entry-title">
+  <!-- Floating Boxed Sticky Navbar (La Maison Editorial Style) -->
+  <header class="ed-nav-wrap">
+    <nav class="ed-navbar" aria-label="Điều hướng chính">
+      <a class="ed-brand" href="#hero-top">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span>OmniMedia Connect</span>
+      </a>
+      <div class="ed-nav-links">
+        <a href="#section-features">Phân hệ</a>
+        <a href="#section-story">Giải pháp</a>
+        <a href="#section-access" data-auth-goto="login">Đăng nhập</a>
+        <a href="#section-reviews">Đội ngũ</a>
+      </div>
+      <a href="#section-access" class="btn-brutal btn-brutal-primary ed-nav-cta" data-auth-goto="register">Bắt đầu ngay</a>
+    </nav>
+  </header>
+
+  <!-- Section 1: Hero with 4-Frame Staggered Collage & Overlapping Coral Badge -->
+  <section class="ed-hero" id="hero-top">
+    <div class="ed-container ed-hero-grid">
+      <div class="ed-hero-copy">
+        <div class="ed-eyebrow-box">
+          <span class="ed-star">★</span>
+          <span>Nền tảng Quản lý Truyền thông Đa kênh</span>
+        </div>
+        <h1 id="entry-title" class="ed-display-title">
+          QUẢN TRỊ ĐA KÊNH<br>
+          <span class="ed-accent">SÁNG TẠO ĐỘT PHÁ</span>
+        </h1>
+        <p class="ed-hero-lead">
+          Hợp nhất quy trình làm việc của đội ngũ nội dung trên một không gian duy nhất. Soạn bài, duyệt kịch bản, lên lịch đăng tự động và đồng bộ Fanpage Facebook, Instagram, TikTok liền mạch.
+        </p>
+        <div class="ed-hero-actions">
+          <a href="#section-access" class="btn-brutal btn-brutal-primary" data-auth-goto="login">Vào Workspace</a>
+          <a href="#section-features" class="btn-brutal btn-brutal-secondary">Xem phân hệ</a>
+        </div>
+        <div class="ed-hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Worker tự động 24/7
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Facebook · Instagram · TikTok
+          </span>
+        </div>
+      </div>
+
+      <!-- 4-Frame 2x2 Collage + Coral Badge -->
+      <div class="ed-collage" aria-label="Hình ảnh minh họa hoạt động truyền thông đa kênh">
+        <div class="ed-collage-col">
+          <figure class="ed-frame ed-frame-1">
+            <img src="/assets/hero-team.webp" alt="Team marketing và sáng tạo nội dung họp thảo luận chiến dịch" loading="eager">
+          </figure>
+          <figure class="ed-frame ed-frame-2">
+            <img src="/assets/hero-dashboard.webp" alt="Giao diện lịch đăng bài và bảng điều khiển trên laptop, điện thoại" loading="eager">
+          </figure>
+        </div>
+        <div class="ed-collage-col ed-collage-col-offset">
+          <figure class="ed-frame ed-frame-3">
+            <img src="/assets/hero-multichannel.webp" alt="Quay chụp nội dung và kết nối đa kênh mạng xã hội" loading="eager">
+          </figure>
+          <figure class="ed-frame ed-frame-4">
+            <img src="/assets/hero-action.webp" alt="Thao tác lên lịch bài viết và theo dõi biểu đồ tăng trưởng" loading="eager">
+          </figure>
+        </div>
+        <div class="ed-collage-badge">
+          <strong>100%</strong>
+          <span>ĐỒNG BỘ TẬP TRUNG</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Features / Modules (La Maison "Our Menu" Style) -->
+  <section class="ed-band-warm" id="section-features">
+    <div class="ed-container">
+      <div class="ed-section-head">
+        <div class="ed-divider">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span></span>
+        </div>
+        <h2 class="ed-section-title">HỆ SINH THÁI PHÂN HỆ</h2>
+        <p class="ed-section-sub">Tích hợp đầy đủ các công cụ từ kết nối kênh, soạn thảo, lên lịch đến phân quyền đội ngũ</p>
+      </div>
+
+      <h3 class="ed-category-title">KÊNH TRUYỀN THÔNG</h3>
+      <div class="ed-menu-grid">
+        <article class="ed-menu-card">
+          <img src="/assets/hero-multichannel.webp" alt="Kết nối Facebook Fanpage" class="ed-menu-thumb">
+          <div class="ed-menu-body">
+            <div class="ed-menu-top">
+              <h4>KẾT NỐI FACEBOOK FANPAGE</h4>
+              <span class="ed-menu-tag">OAuth &amp; Demo</span>
+            </div>
+            <p>Liên kết trực tiếp Fanpage qua OAuth hoặc dùng chế độ giả lập Demo để kiểm thử quy trình đăng bài tức thì.</p>
+          </div>
+        </article>
+        <article class="ed-menu-card">
+          <img src="/assets/hero-dashboard.webp" alt="Instagram và TikTok" class="ed-menu-thumb">
+          <div class="ed-menu-body">
+            <div class="ed-menu-top">
+              <h4>INSTAGRAM &amp; TIKTOK</h4>
+              <span class="ed-menu-tag">Đa nền tảng</span>
+            </div>
+            <p>Quản lý tập trung tài khoản Instagram và TikTok, theo dõi hạn token và đồng bộ trạng thái kết nối tự động.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="ed-category-title">SOẠN THẢO &amp; XUẤT BẢN</h3>
+      <div class="ed-menu-grid">
+        <article class="ed-menu-card">
+          <img src="/assets/hero-action.webp" alt="Soạn bài và Xem trước" class="ed-menu-thumb">
+          <div class="ed-menu-body">
+            <div class="ed-menu-top">
+              <h4>SOẠN BÀI &amp; XEM TRƯỚC</h4>
+              <span class="ed-menu-tag">Live Preview</span>
+            </div>
+            <p>Soạn thảo nội dung, đính kèm ảnh/video từ thư viện và xem trước hiển thị cho từng nền tảng trước khi đăng.</p>
+          </div>
+        </article>
+        <article class="ed-menu-card">
+          <img src="/assets/story-workspace.webp" alt="Lên lịch và Duyệt bài" class="ed-menu-thumb">
+          <div class="ed-menu-body">
+            <div class="ed-menu-top">
+              <h4>LÊN LỊCH &amp; DUYỆT NỘI DUNG</h4>
+              <span class="ed-menu-tag">Worker 24/7</span>
+            </div>
+            <p>Luồng duyệt bài rõ ràng giữa biên tập viên và quản trị viên; tiến trình nền tự động xuất bản đúng khung giờ.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="ed-category-title">ĐỘI NGŨ &amp; BẢO MẬT</h3>
+      <div class="ed-menu-grid">
+        <article class="ed-menu-card">
+          <img src="/assets/hero-team.webp" alt="Phân quyền Workspace" class="ed-menu-thumb">
+          <div class="ed-menu-body">
+            <div class="ed-menu-top">
+              <h4>KHÔNG GIAN &amp; THÀNH VIÊN</h4>
+              <span class="ed-menu-tag">RBAC 4 vai trò</span>
+            </div>
+            <p>Mời thành viên qua email, phân quyền chi tiết theo vai trò Owner, Admin, Editor, Viewer trong từng Workspace.</p>
+          </div>
+        </article>
+        <article class="ed-menu-card">
+          <img src="/assets/hero-dashboard.webp" alt="Bảo mật Token" class="ed-menu-thumb">
+          <div class="ed-menu-body">
+            <div class="ed-menu-top">
+              <h4>MÃ HÓA &amp; NHẬT KÝ HỆ THỐNG</h4>
+              <span class="ed-menu-tag">AES-GCM</span>
+            </div>
+            <p>Token mạng xã hội được mã hóa AES-GCM an toàn cùng hệ thống ghi nhận lịch sử thao tác và trạng thái bài đăng.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="ed-center-cta">
+        <a href="#section-access" class="btn-brutal btn-brutal-secondary" data-auth-goto="login">Truy cập bảng điều khiển →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Our Story & Metrics (La Maison "Our Story" Style) -->
+  <section class="ed-band-light" id="section-story">
+    <div class="ed-container ed-story-grid">
+      <div class="ed-story-visual">
+        <figure class="ed-frame ed-story-photo">
+          <img src="/assets/story-workspace.webp" alt="Không gian điều hành chiến dịch truyền thông đa kênh">
+        </figure>
+        <blockquote class="ed-quote-card">
+          <span class="ed-quote-mark">“</span>
+          <p>“Truyền thông đa kênh hiệu quả bắt đầu từ một không gian làm việc gọn gàng — nơi ý tưởng, lịch đăng và đội ngũ luôn đồng điệu.”</p>
+          <footer>— Nhóm 14 · OmniMedia Connect</footer>
+        </blockquote>
+      </div>
+
+      <div class="ed-story-copy">
+        <div class="ed-divider ed-divider-left">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span></span>
+        </div>
+        <h2 class="ed-section-title">CÂU CHUYỆN SẢN PHẨM</h2>
+        <p>
+          Khi đội ngũ phải quản lý hàng chục bài viết mỗi tuần trên Facebook, Instagram và TikTok, việc chuyển đổi qua lại giữa nhiều tab trình duyệt và bảng tính rời rạc dễ dẫn đến sai sót, trễ lịch và đứt gãy thông tin.
+        </p>
+        <p>
+          <strong>OmniMedia Connect</strong> được xây dựng trên nền tảng <strong>FastAPI &amp; MySQL</strong> nhằm gom toàn bộ quy trình — từ kết nối tài khoản, soạn thảo, duyệt bài, lên lịch xuất bản đến phân quyền thành viên — về một bàn làm việc thống nhất, minh bạch và dễ kiểm soát.
+        </p>
+        <div class="ed-stats-grid">
+          <div class="ed-stat-box">
+            <strong>3+</strong>
+            <span>NỀN TẢNG MẠNG XÃ HỘI</span>
+          </div>
+          <div class="ed-stat-box">
+            <strong>10</strong>
+            <span>PHÂN HỆ NGHIỆP VỤ</span>
+          </div>
+          <div class="ed-stat-box">
+            <strong>100%</strong>
+            <span>ĐỒNG BỘ TẬP TRUNG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Dark Espresso Access Section with White Bordered Login/Register Card (La Maison "Reservations" Style) -->
+  <section class="ed-band-dark" id="section-access">
+    <div class="ed-container ed-access-grid">
+      <div class="ed-access-info">
+        <div class="ed-eyebrow-line">
+          <span></span>
+          <small>TRUY CẬP HỆ THỐNG</small>
+        </div>
+        <h2 class="ed-section-title ed-title-on-dark">VÀO WORKSPACE CỦA BẠN</h2>
+        <p class="ed-text-on-dark">
+          Đăng nhập bằng tài khoản đã xác minh hoặc đăng ký tài khoản mới chỉ trong vài giây để bắt đầu tạo không gian làm việc, mời thành viên và kết nối các kênh truyền thông.
+        </p>
+
+        <div class="ed-contact-list">
+          <div class="ed-contact-row">
+            <span class="ed-contact-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <span>Xác thực tài khoản an toàn qua mã OTP 6 chữ số gửi về Email</span>
+          </div>
+          <div class="ed-contact-row">
+            <span class="ed-contact-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span>Hỗ trợ làm việc nhóm &amp; phân quyền theo từng Workspace độc lập</span>
+          </div>
+          <div class="ed-contact-row">
+            <span class="ed-contact-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <span>Tích hợp sẵn chế độ Facebook Demo để trải nghiệm ngay không cần token thật</span>
+          </div>
+        </div>
+
+        <div class="ed-hours-box">
+          <h3>QUY TRÌNH BẮT ĐẦU NHANH</h3>
+          <div class="ed-hours-row"><span>Bước 1 · Tạo tài khoản</span><strong>Điền Họ tên &amp; Email</strong></div>
+          <div class="ed-hours-row"><span>Bước 2 · Xác minh Email</span><strong>Nhập mã 6 chữ số</strong></div>
+          <div class="ed-hours-row"><span>Bước 3 · Vào Workspace</span><strong>Kết nối kênh &amp; Đăng bài</strong></div>
+        </div>
+      </div>
+
+      <!-- Right White Card: Login & Register Forms -->
+      <div class="ed-auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký">
+          <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="auth-dialog">Đăng nhập</button>
+          <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="register-dialog">Đăng ký</button>
+        </div>
+        <p id="session-check" class="auth-session" role="status" hidden>Đang kiểm tra phiên đăng nhập…</p>
+        <div id="auth-entry-actions">
+          <section id="auth-dialog" class="auth-view" role="tabpanel" aria-labelledby="auth-title">
+            <form id="auth-form">
+              <h2 id="auth-title">ĐĂNG NHẬP HỆ THỐNG</h2>
+              <p class="auth-lead">Sử dụng tài khoản đã xác minh email để quản lý workspace của bạn.</p>
+              <label>Địa chỉ email
+                <span class="input-box">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <input name="email" type="email" autocomplete="username" spellcheck="false" required placeholder="Nhập địa chỉ email">
+                </span>
+              </label>
+              <label>Mật khẩu
+                <span class="input-box pw-field">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <input name="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+                  <button type="button" class="pw-toggle" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
+                </span>
+              </label>
+              <div id="auth-error" class="form-error" role="alert" hidden></div>
+              <button class="auth-submit" id="login-button" type="submit">Đăng nhập</button>
+              <p class="auth-switch">Chưa có tài khoản? <button type="button" class="link-button" id="auth-register-button">Đăng ký ngay</button></p>
+              <p class="auth-switch">Chưa xác minh email? <button type="button" class="link-button" id="open-verification">Nhập mã xác minh</button></p>
+            </form>
+          </section>
+          <section id="register-dialog" class="auth-view" role="tabpanel" aria-labelledby="register-title" hidden>
+            <form id="register-form">
+              <h2 id="register-title">TẠO TÀI KHOẢN MỚI</h2>
+              <p class="auth-lead">Đăng ký rồi xác minh email bằng mã 6 chữ số để bắt đầu cộng tác.</p>
+              <fieldset id="register-fields">
+                <label>Họ và tên
+                  <span class="input-box">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                    <input name="full_name" autocomplete="name" maxlength="150" required placeholder="Nhập họ và tên">
+                  </span>
+                </label>
+                <label>Địa chỉ email
+                  <span class="input-box">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <input name="email" type="email" autocomplete="username" spellcheck="false" required placeholder="Nhập địa chỉ email">
+                  </span>
+                </label>
+                <label>Mật khẩu
+                  <span class="input-box pw-field">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <input name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="register-password-hint" placeholder="Tạo mật khẩu">
+                    <button type="button" class="pw-toggle" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
+                  </span>
+                  <small id="register-password-hint">Tối thiểu 8 ký tự, tối đa 72 byte UTF-8.</small>
+                </label>
+                <label>Nhập lại mật khẩu
+                  <span class="input-box pw-field">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <input name="confirm_password" type="password" autocomplete="new-password" required placeholder="Nhập lại mật khẩu">
+                    <button type="button" class="pw-toggle" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"><svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
+                  </span>
+                </label>
+              </fieldset>
+              <div id="register-error" class="form-error" role="alert" hidden></div>
+              <div id="register-success" class="notice" role="status" hidden></div>
+              <button class="auth-submit" id="register-submit" type="submit">Tạo tài khoản</button>
+              <button type="button" class="auth-submit" id="register-verify-button" hidden>Nhập mã xác minh</button>
+              <p class="auth-switch">Đã có tài khoản? <button type="button" class="link-button" id="register-login-button">Đăng nhập</button></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Team Workflow Reviews (La Maison "Testimonials" Style) -->
+  <section class="ed-band-light" id="section-reviews">
+    <div class="ed-container">
+      <div class="ed-section-head">
+        <div class="ed-divider">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span></span>
+        </div>
+        <h2 class="ed-section-title">TRẢI NGHIỆM ĐỘI NGŨ</h2>
+        <p class="ed-section-sub">Tối ưu cho từng vai trò trong quy trình sản xuất và vận hành nội dung số</p>
+      </div>
+
+      <div class="ed-reviews-grid">
+        <article class="ed-review-card">
+          <div class="ed-stars" aria-label="5 sao">★★★★★</div>
+          <p>“Trình xem trước đa kênh giúp tôi kiểm tra bố cục bài viết trên cả Facebook, Instagram lẫn TikTok ngay khi đang gõ bản nháp.”</p>
+          <footer>
+            <strong>Biên tập viên Nội dung</strong>
+            <span>Content Creator · Vai trò Editor</span>
+          </footer>
+        </article>
+        <article class="ed-review-card">
+          <div class="ed-stars" aria-label="5 sao">★★★★★</div>
+          <p>“Toàn bộ Fanpage và kênh TikTok của chiến dịch được gom về một Workspace, dễ dàng kiểm tra trạng thái token và đồng bộ chỉ với một cú nhấp.”</p>
+          <footer>
+            <strong>Quản lý Truyền thông</strong>
+            <span>Social Media Manager · Vai trò Admin</span>
+          </footer>
+        </article>
+        <article class="ed-review-card">
+          <div class="ed-stars" aria-label="5 sao">★★★★★</div>
+          <p>“Phân quyền thành viên và gửi lời mời qua email rất rõ ràng. Mỗi dự án có không gian riêng biệt, bảo mật và dễ theo dõi tiến độ.”</p>
+          <footer>
+            <strong>Trưởng nhóm Dự án</strong>
+            <span>Project Lead · Vai trò Owner</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="ed-footer">
+    <div class="ed-container">
+      <div class="ed-footer-grid">
+        <div class="ed-footer-brand">
+          <div class="ed-brand ed-brand-light">
+            <img src="/assets/logo.svg" alt="" width="32" height="32">
+            <span>OmniMedia Connect</span>
+          </div>
+          <p>Nền tảng quản lý truyền thông đa kênh giúp đội ngũ kết nối mạng xã hội, lên lịch xuất bản và cộng tác hiệu quả trên một không gian thống nhất.</p>
+        </div>
+        <div>
+          <h4>PHÂN HỆ</h4>
+          <ul>
+            <li><a href="#section-features">Quản lý Workspace</a></li>
+            <li><a href="#section-features">Kết nối Đa kênh</a></li>
+            <li><a href="#section-features">Soạn thảo &amp; Đăng bài</a></li>
+            <li><a href="#section-features">Phân quyền Thành viên</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>NỀN TẢNG</h4>
+          <ul>
+            <li><a href="#section-features">Facebook Fanpage</a></li>
+            <li><a href="#section-features">Instagram Business</a></li>
+            <li><a href="#section-features">TikTok Creator</a></li>
+            <li><a href="#section-features">Chế độ Demo Mô phỏng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>HỆ THỐNG</h4>
+          <ul>
+            <li><a href="/docs" target="_blank" rel="noopener">Tài liệu API (Swagger)</a></li>
+            <li><a href="/health" target="_blank" rel="noopener">Kiểm tra Health</a></li>
+            <li><a href="/ready" target="_blank" rel="noopener">Trạng thái MySQL</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ed-footer-bottom">
+        <span>© 2026 OmniMedia Connect · Nhóm 14 · Đồ án Quản lý truyền thông đa kênh</span>
+        <span>Python · FastAPI · MySQL</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- Authenticated Workspace Shell (Same Warm Neo-Brutalist Editorial Design) -->
+<div id="workspace-shell" hidden>
 <aside class="sidebar">
-  <a class="brand" href="/" aria-label="Orbitspace trang chủ"><span class="brand-icon">o</span>orbitspace<span class="brand-dot">.</span></a>
+  <a class="brand" href="/" aria-label="OmniMedia Connect trang chủ"><img src="/assets/logo.svg" class="brand-logo" alt="OmniMedia Connect"><span class="brand-text">OmniMedia<small>Connect</small><span class="brand-dot">.</span></span></a>
   <div class="team-label">KHÔNG GIAN LÀM VIỆC</div>
   <button class="nav-item active" id="nav-workspaces"><span>▦</span> Workspace <span class="nav-count" id="nav-count">0</span></button>
-  <div class="sidebar-note"><span class="note-icon">✧</span><strong>Cùng nhau, làm tốt hơn.</strong><p>Một không gian chung cho mọi ý tưởng và kết nối của đội ngũ.</p><div class="note-art"><span></span><span></span><span></span></div></div>
-  <div class="sidebar-bottom"><span class="status-dot"></span> Quản lý truyền thông đa kênh <small>TEAM 14 · ORBITSPACE</small></div>
+  <div class="sidebar-note"><span class="note-icon">★</span><strong>Cùng nhau, làm tốt hơn.</strong><p>Một không gian chung cho mọi ý tưởng, lịch đăng và kết nối đa kênh của đội ngũ.</p><div class="note-art"><span></span><span></span><span></span></div></div>
+  <div class="sidebar-bottom"><span class="status-dot"></span> Quản lý truyền thông đa kênh <small>TEAM 14 · OMNIMEDIA CONNECT</small></div>
 </aside>
 <div class="main-shell">
-  <header class="topbar"><div>Không gian làm việc <span class="crumb">/</span> <strong>Workspace</strong></div><div class="auth-actions"><button class="user-button" id="account-button" type="button"><span class="avatar" id="avatar" hidden>O</span><span id="account-name">Đăng nhập</span><span id="account-chevron" hidden>⌄</span></button><button class="secondary" id="register-button" type="button">Đăng ký</button></div></header>
+  <header class="topbar"><div>Không gian làm việc <span class="crumb">/</span> <strong>Workspace</strong></div><div class="auth-actions"><button class="user-button" id="account-button" type="button"><span class="avatar" id="avatar" hidden>O</span><span id="account-name">Đăng nhập</span><span id="account-chevron" hidden>⌄</span></button></div></header>
   <main>
-    <div class="eyebrow"><span></span> KHÔNG GIAN CHO NHỮNG Ý TƯỞNG LỚN</div>
-    <div class="page-heading"><div><h1>Workspace của bạn<span>.</span></h1><p>Tập hợp đội ngũ. Kết nối ý tưởng. Cùng tạo nên điều khác biệt.</p></div><button class="primary" id="create-button"><span>＋</span> Tạo workspace</button></div>
-    <section class="welcome-banner" aria-labelledby="hero-heading"><div class="hero-copy"><span class="pill">ORBITSPACE — YOUR CREATIVE ORBIT</span><h2 id="hero-heading">Đưa ý tưởng<br><em>vượt quỹ đạo.</em></h2><p>Một không gian cho đội ngũ của bạn.<br>Kết nối, cộng tác và tạo nên điều khác biệt.</p><a class="hero-link" href="#list-heading"><span>↗</span> KHÁM PHÁ WORKSPACE</a></div><div class="earth-art"><div class="earth-globe" role="img" aria-label="Quả địa cầu xanh đang tự quay tại chỗ"></div><span class="art-coordinate">03 / OUR BLUE PLANET</span></div><span class="hero-edition">CREATED TO CONNECT · DESIGNED TO INSPIRE</span></section>
-    <section class="workspace-section" aria-labelledby="list-heading"><div class="section-heading"><div><h2 id="list-heading">Tất cả workspace <span id="total">0</span></h2><p>Chọn một không gian để xem và cập nhật thông tin.</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Tìm workspace…" aria-label="Tìm workspace"></label></div>
+    <div class="eyebrow"><span></span> KHÔNG GIAN CHO NHỮNG CHIẾN DỊCH LỚN</div>
+    <div class="page-heading"><div><h1>WORKSPACE CỦA BẠN<span>.</span></h1><p>Tập hợp đội ngũ. Kết nối kênh truyền thông. Cùng tạo nên chiến dịch bứt phá.</p></div><button class="primary" id="create-button"><span>＋</span> Tạo workspace</button></div>
+    <section class="welcome-banner" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <span class="pill">★ OMNIMEDIA CONNECT — STUDIO ĐA KÊNH</span>
+        <h2 id="hero-heading">ĐƯA CHIẾN DỊCH<br><em>BỨT PHÁ ĐA KÊNH.</em></h2>
+        <p>Chọn một workspace bên dưới để quản lý thành viên, kết nối Fanpage Facebook, Instagram, TikTok và lên lịch bài đăng.</p>
+        <a class="hero-link" href="#list-heading"><span>↓</span> DANH SÁCH WORKSPACE</a>
+      </div>
+      <div class="ws-hero-collage" aria-hidden="true">
+        <div class="ws-collage-grid">
+          <img src="/assets/hero-team.webp" alt="" class="ws-collage-img">
+          <img src="/assets/hero-multichannel.webp" alt="" class="ws-collage-img">
+          <img src="/assets/hero-dashboard.webp" alt="" class="ws-collage-img">
+          <img src="/assets/hero-action.webp" alt="" class="ws-collage-img">
+        </div>
+        <div class="ws-collage-badge"><strong>100%</strong><span>ĐỒNG BỘ TẬP TRUNG</span></div>
+      </div>
+    </section>
+    <section class="workspace-section" aria-labelledby="list-heading"><div class="section-heading"><div><h2 id="list-heading">TẤT CẢ WORKSPACE <span id="total">0</span></h2><p>Chọn một không gian để xem thông tin, quản lý kênh, thành viên và bài đăng.</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Tìm workspace…" aria-label="Tìm workspace"></label></div>
     <div id="list-message" class="list-message" role="status">Đang tải workspace…</div><div class="workspace-grid" id="workspace-list"></div></section>
-    <footer><span>Không gian tốt cho những điều tuyệt vời.</span></footer>
+    <footer><span>OmniMedia Connect · Nhóm 14 · Quản lý truyền thông đa kênh.</span></footer>
   </main>
 </div>
+</div>
 <dialog id="workspace-dialog" aria-labelledby="dialog-title"><form id="workspace-form" novalidate><div class="dialog-heading"><div><span class="eyebrow">KHÔNG GIAN CỦA BẠN</span><h2 id="dialog-title">Tạo workspace mới</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Đóng">×</button></div><p class="dialog-intro">Một khởi đầu mới cho đội ngũ và thương hiệu của bạn.</p><div id="permission-notice" class="notice" hidden></div><fieldset id="workspace-fields"><label>Tên workspace <span class="required">*</span><input name="name" maxlength="150" required placeholder="Ví dụ: Rikkei Marketing"><small class="field-error" id="name-error"></small></label><label>Đường dẫn workspace <span class="required">*</span><div class="input-prefix"><span>workspace /</span><input name="slug" maxlength="100" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></div><small class="field-error" id="slug-error"></small></label><label>Đường dẫn logo <span class="optional">Không bắt buộc</span><input name="logo_url" type="url" maxlength="500"><small class="field-error" id="logo_url-error"></small></label></fieldset><div id="form-error" class="form-error" role="alert" hidden></div><div class="dialog-actions"><span id="save-hint">Thông tin có dấu * là bắt buộc</span><button type="button" class="secondary" id="posts-button" hidden>Bài đăng</button><button type="button" class="secondary" id="channels-button" hidden>Quản lý kênh</button><button type="button" class="secondary" id="members-button" hidden>Thành viên</button><button type="button" class="secondary" id="cancel-dialog">Hủy</button><button type="submit" class="primary" id="save-button">Tạo workspace</button></div></form></dialog>
-<dialog id="auth-dialog" aria-labelledby="auth-title"><form id="auth-form"><div class="dialog-heading"><div><span class="eyebrow">CHÀO MỪNG TRỞ LẠI</span><h2 id="auth-title">Đăng nhập Orbitspace</h2></div><button type="button" class="icon-button" id="close-auth" aria-label="Đóng">×</button></div><p class="dialog-intro">Sử dụng tài khoản đã xác minh của bạn để quản lý workspace.</p><label>Tài khoản<input name="email" type="email" autocomplete="username" required placeholder="Nhập Email"></label><label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required placeholder="Nhập Mật khẩu"></label><div id="auth-error" class="form-error" role="alert" hidden></div><div class="dialog-actions"><button type="button" class="secondary" id="open-resend-button">Xác minh email</button><button type="button" class="secondary" id="auth-register-button">Đăng ký</button><button class="primary" id="login-button" type="submit">Đăng nhập</button></div></form></dialog>
-<dialog id="register-dialog" aria-labelledby="register-title"><form id="register-form"><div class="dialog-heading"><div><span class="eyebrow">BẮT ĐẦU CÙNG ORBITSPACE</span><h2 id="register-title">Tạo tài khoản</h2></div><button type="button" class="icon-button" id="close-register" aria-label="Đóng">×</button></div><p class="dialog-intro">Đăng ký tài khoản và xác minh email để bắt đầu cộng tác.</p><fieldset id="register-fields"><label>Họ và tên<input name="full_name" autocomplete="name" maxlength="150" required></label><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="register-password-hint"><small id="register-password-hint">Tối thiểu 8 ký tự, tối đa 72 byte UTF-8.</small></label><label>Nhập lại mật khẩu<input name="confirm_password" type="password" autocomplete="new-password" required></label></fieldset><div id="register-error" class="form-error" role="alert" hidden></div><div id="register-success" class="notice" role="status" hidden></div><div class="dialog-actions"><button type="button" class="secondary" id="register-login-button">Đăng nhập</button><button type="button" class="primary" id="register-verify-button" hidden>Nhập mã xác minh</button><button class="primary" id="register-submit" type="submit">Đăng ký</button></div></form></dialog>
-<dialog id="verification-dialog" aria-labelledby="verification-title"><div class="dialog-heading"><h2 id="verification-title">Xác minh email</h2><button type="button" class="icon-button" id="close-verification" aria-label="Đóng">×</button></div><p id="verification-status" class="notice" role="status">Nhập mã 6 chữ số được gửi tới email của bạn. Mã có hiệu lực 10 phút.</p><form id="verify-code-form"><label>Email<input name="email" type="email" autocomplete="email" required placeholder="ban@congty.vn"></label><label>Mã xác minh<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="000000"></label><div class="dialog-actions"><button class="secondary" type="button" id="resend-submit">Gửi lại mã</button><button class="primary" type="submit" id="verify-code-submit">Xác minh</button></div></form><div id="resend-status" class="notice" role="status" hidden></div><div class="dialog-actions"><button class="primary" type="button" id="verification-login">Đăng nhập</button></div></dialog>
+<dialog id="verification-dialog" aria-labelledby="verification-title"><div class="dialog-heading"><h2 id="verification-title">Xác minh email</h2><button type="button" class="icon-button" id="close-verification" aria-label="Đóng">×</button></div><p id="verification-status" class="notice" role="status">Nhập mã 6 chữ số được gửi tới email của bạn. Mã có hiệu lực 10 phút.</p><form id="verify-code-form"><label>Địa chỉ email<input name="email" type="email" autocomplete="email" required placeholder="Nhập địa chỉ email"></label><label>Mã xác minh<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="000000"></label><div class="dialog-actions"><button class="secondary" type="button" id="resend-submit">Gửi lại mã</button><button class="primary" type="submit" id="verify-code-submit">Xác minh</button></div></form><div id="resend-status" class="notice" role="status" hidden></div><div class="dialog-actions"><button class="primary" type="button" id="verification-login">Đăng nhập</button></div></dialog>
 <dialog id="account-dialog"><h2 id="profile-name">Tài khoản</h2><p id="profile-email"></p><div class="dialog-actions"><button class="secondary" id="close-account">Đóng</button><button class="primary" id="logout-button">Đăng xuất</button></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <dialog id="members-dialog" aria-labelledby="members-title">
@@ -31,7 +465,7 @@
 <div class="members-toolbar"><label class="search"><input id="member-search" type="search" placeholder="Tìm tên hoặc email" aria-label="Tìm thành viên"></label><button class="secondary" id="refresh-members">Tải lại</button></div>
 <div id="members-error" class="form-error" role="alert" hidden></div><div id="members-status" role="status"></div>
 <div class="member-table-wrap"><table class="member-table"><thead><tr><th>Thành viên</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="member-rows"></tbody></table></div>
-<section id="invitation-section" hidden><h3>Lời mời</h3><form id="invite-form"><label>Email<input name="email" type="email" required maxlength="254" placeholder="thanhvien@congty.vn"></label><label>Vai trò<select name="role" required></select></label><button class="primary" type="submit">Gửi lời mời</button></form><div class="member-table-wrap"><table class="member-table"><thead><tr><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="invitation-rows"></tbody></table></div></section>
+<section id="invitation-section" hidden><h3>Lời mời</h3><form id="invite-form"><label>Email<input name="email" type="email" required maxlength="254" placeholder="Nhập email thành viên"></label><label>Vai trò<select name="role" required></select></label><button class="primary" type="submit">Gửi lời mời</button></form><div class="member-table-wrap"><table class="member-table"><thead><tr><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="invitation-rows"></tbody></table></div></section>
 </dialog>
 <dialog id="member-confirm-dialog" aria-labelledby="member-confirm-title"><h2 id="member-confirm-title">Xác nhận thay đổi</h2><p id="member-confirm-text"></p><div class="dialog-actions"><button class="secondary" id="member-confirm-cancel">Hủy</button><button class="primary" id="member-confirm-ok">Xác nhận</button></div></dialog>
 <dialog id="accept-dialog" aria-labelledby="accept-title"><h2 id="accept-title">Lời mời workspace</h2><p>Đăng nhập bằng email được mời để tham gia workspace.</p><div id="accept-error" class="form-error" role="alert" hidden></div><div class="dialog-actions"><button class="secondary" id="accept-close">Đóng</button><button class="primary" id="accept-button">Chấp nhận lời mời</button></div></dialog>

@@ -11,19 +11,27 @@
 #draft-editor textarea {
   width: 100%;
   resize: vertical;
-  color: inherit;
-  background: transparent;
-  border: 1px solid #817491;
+  color: var(--ink);
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 10px;
   font: inherit;
 }
 
+#draft-editor textarea:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  outline: 0;
+}
+
 #draft-editor fieldset {
-  border: 1px solid #817491;
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px;
   margin: 12px 0;
+  background: #f8fafc;
 }
 
 #draft-editor .draft-choice {
@@ -38,12 +46,13 @@
 #draft-editor input[type="checkbox"] {
   width: auto;
   margin: 0;
-  accent-color: #9162e5;
+  accent-color: #2563eb;
 }
 
 .draft-preview-card, .draft-row {
   padding: 12px;
-  border: 1px solid #817491;
+  border: 1px solid var(--border);
+  background: #ffffff;
   border-radius: 10px;
   overflow-wrap: anywhere;
 }
@@ -53,9 +62,9 @@
   border-inline-start: 4px solid var(--draft-platform);
 }
 
-.draft-preview-facebook { --draft-platform: #428cff; }
-.draft-preview-instagram { --draft-platform: #e450a4; }
-.draft-preview-tiktok { --draft-platform: #36cabc; }
+.draft-preview-facebook { --draft-platform: #2563eb; }
+.draft-preview-instagram { --draft-platform: #db2777; }
+.draft-preview-tiktok { --draft-platform: #06b6d4; }
 
 .draft-preview-platform {
   display: block;

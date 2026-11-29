@@ -138,9 +138,7 @@ async function openChannels(workspaceId, name, workspaceAccess) {
   channelsState.page = 1;
   channelsState.canManage = false;
   $('#channels-workspace').textContent = name;
-  $('#channel-search').value = '';
-  $('#channel-status').value = '';
-  $('#channel-platform').value = '';
+  resetChannelFilters();
   $('#channel-pagination').hidden = true;
   $('#channel-detail').hidden = true;
   channelConnect.hidden = true;
@@ -189,6 +187,12 @@ $('#channels-dialog').addEventListener('close', () => {
   $('#channel-list').replaceChildren();
 });
 $('#refresh-channels').onclick = loadChannels;
+function resetChannelFilters() {
+  $('#channel-search').value = '';
+  $('#channel-status').value = '';
+  $('#channel-platform').value = '';
+}
+
 function filterChannels() {
   clearTimeout(searchTimer);
   channelsState.page = 1;
@@ -381,12 +385,9 @@ channelDemoForm.onsubmit = async event => {
     channelDemoDialog.close();
     resetChannelSelection();
     $('#channel-connect-error').hidden = true;
-    $('#channel-search').value = '';
-    $('#channel-status').value = 'connected';
-    $('#channel-platform').value = platform;
-    channelsState.page = 1;
+    resetChannelFilters();
     notify(`Kết nối ${channelPlatforms[platform]} thành công.`);
-    loadChannels();
+    filterChannels();
   } catch (error) {
     if (isCurrent() && channelDemoDialog.open) {
       errorBox.textContent = error.message;
@@ -453,9 +454,7 @@ channelSelection.onsubmit = async event => {
     if (channelResult !== result) return;
     resetChannelSelection();
     channelConnect.disabled = false;
-    $('#channel-search').value = '';
-    $('#channel-status').value = 'connected';
-    $('#channel-platform').value = result.platform;
+    resetChannelFilters();
     notify(result.isDemo ? 'Đã thêm kênh mẫu.' : 'Đã kết nối tài khoản.');
     filterChannels();
   } catch (error) {

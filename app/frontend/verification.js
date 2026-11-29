@@ -8,8 +8,6 @@
     status.className = 'notice'; status.textContent = 'Nhập mã 6 chữ số được gửi tới email của bạn. Mã có hiệu lực 10 phút. Kiểm tra cả mục Spam.';
     $('#resend-status').hidden = true; dialog.showModal();
   };
-  $('#open-resend-button').textContent = 'Xác minh email';
-  $('#open-resend-button').onclick = () => window.openEmailVerification($('#auth-form').elements.email.value);
   $('#close-verification').onclick = () => { if (!busy) dialog.close(); };
   dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
   $('#verification-login').onclick = () => {

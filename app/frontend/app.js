@@ -43,20 +43,26 @@ function prefetchOnIntent(button, paths) {
   button.onpointerenter = button.onpointerdown = button.onfocus = prefetch;
 }
 function notify(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(notify.timer); notify.timer = setTimeout(() => { $('#toast').hidden = true; }, 4500); }
-function message(text, login = false) {
-  const box = $('#list-message'); box.replaceChildren(); box.hidden = !text;
-  box.append(document.createTextNode(text));
-  if (login) { const button = document.createElement('button'); button.className = 'secondary'; button.textContent = 'Đăng nhập'; button.onclick = () => $('#auth-dialog').showModal(); box.append(button); }
+function message(text) {
+  const box = $('#list-message');
+  box.textContent = text;
+  box.hidden = !text;
+}
+function showWorkspace(visible) {
+  $('#workspace-shell').hidden = !visible;
+  $('#auth-entry').hidden = visible;
+  $('#auth-entry-actions').hidden = false;
+  $('.auth-tabs').hidden = false;
+  $('#session-check').hidden = true;
 }
 function clearSession() {
   clearPrefetchedReads();
   window.closePostSession?.();
   state.generation++; state.token = null; state.user = null; state.workspaces = []; sessionStorage.removeItem('mintspace-token');
   sessionStorage.removeItem('orbitspace-oauth-pending'); sessionStorage.removeItem('orbitspace-oauth-result');
-  $('#avatar').hidden = true; $('#account-chevron').hidden = true; $('#register-button').hidden = false;
-  $('#account-name').textContent = 'Đăng nhập'; $('#avatar').textContent = 'O';
   $('#channels-dialog').close(); $('#workspace-dialog').close(); $('#account-dialog').close(); $('#members-dialog').close(); $('#publish-dialog').close(); render();
-  message('Đăng nhập để xem workspace của bạn và bắt đầu cộng tác.', true);
+  showWorkspace(false);
+  if (!document.querySelector('dialog[open]')) $('#auth-dialog').showModal();
 }
 async function api(path, options = {}, speculative = false) {
   const isWrite = options.method && options.method.toUpperCase() !== 'GET';
@@ -70,7 +76,7 @@ async function api(path, options = {}, speculative = false) {
   catch { throw new Error('Không kết nối được máy chủ. Vui lòng kiểm tra kết nối và thử lại.'); }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    if (response.status === 401 && !speculative && authToken === state.token && path !== '/auth/login') { clearSession(); notify('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.'); }
+    if (response.status === 401 && !speculative && authToken && authToken === state.token && path !== '/auth/login') { clearSession(); notify('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.'); }
     const error = new Error(body.error?.message || 'Không thể thực hiện thao tác. Vui lòng thử lại.');
     error.status = response.status; error.details = body.error?.details; throw error;
   }
@@ -82,14 +88,13 @@ async function load(signedInUser = state.user) {
   const generation = ++state.generation;
   message('Đang tải workspace…');
   try {
-    const showUser = user => {
-      if (generation !== state.generation) return;
-      state.user = user;
-      $('#avatar').hidden = false; $('#account-chevron').hidden = false; $('#register-button').hidden = true;
-      $('#account-name').textContent = user.full_name; $('#avatar').textContent = user.full_name.trim().charAt(0).toUpperCase();
-    };
-    const profile = signedInUser ? showUser(signedInUser) : api('/me').then(showUser);
-    const [, firstRows] = await Promise.all([profile, api('/workspaces?limit=100&page=1')]);
+    const user = signedInUser || await api('/me');
+    if (generation !== state.generation) return;
+    state.user = user;
+    $('#avatar').hidden = false; $('#account-chevron').hidden = false;
+    $('#account-name').textContent = user.full_name; $('#avatar').textContent = user.full_name.trim().charAt(0).toUpperCase();
+    showWorkspace(true);
+    const firstRows = await api('/workspaces?limit=100&page=1');
     if (generation !== state.generation) return;
     const items = [...firstRows];
     state.workspaces = items;
@@ -101,7 +106,17 @@ async function load(signedInUser = state.user) {
       items.push(...rows);
       if (rows.length) render();
     }
-  } catch (error) { if (generation === state.generation) { state.workspaces = []; render(); message(error.message); } }
+  } catch (error) {
+    if (generation !== state.generation) return;
+    if (state.user) {
+      state.workspaces = [];
+      render();
+      message(error.message);
+    } else {
+      showWorkspace(false);
+      notify(error.message);
+    }
+  }
 }
 function element(tag, className, text) { const el = document.createElement(tag); el.className = className; if (text !== undefined) el.textContent = text; return el; }
 function render() {
@@ -123,7 +138,7 @@ function render() {
   const add = element('button', 'workspace-card add-card'); add.type = 'button';
   add.append(element('span', 'add-circle', '+'), element('strong', '', 'Tạo workspace mới'), element('small', '', 'Thêm không gian cho ý tưởng tiếp theo'));
   add.onclick = createWorkspace; list.append(add);
-  message(!state.token ? 'Đăng nhập để xem workspace của bạn và bắt đầu cộng tác.' : !state.workspaces.length ? 'Chưa có workspace. Tạo không gian đầu tiên cho đội ngũ của bạn.' : !visible.length ? 'Không tìm thấy workspace phù hợp.' : '', !state.token);
+  message(!state.workspaces.length ? 'Chưa có workspace. Tạo không gian đầu tiên cho đội ngũ của bạn.' : !visible.length ? 'Không tìm thấy workspace phù hợp.' : '');
 }
 const workspaceFields = ['name', 'slug', 'logo_url'];
 function resetErrors() {
@@ -275,7 +290,49 @@ $('#create-button').onclick = createWorkspace;
 $('#search').oninput = render;
 $('#nav-workspaces').onclick = () => { $('#search').value = ''; load(); };
 $('#close-dialog').onclick = $('#cancel-dialog').onclick = () => { if (!state.busy) $('#workspace-dialog').close(); };
-$('#close-auth').onclick = () => $('#auth-dialog').close();
+// Login and register are inline panels now. They keep the small dialog API
+// (showModal/close + 'close' event) that app.js, members.js and verification.js call.
+const authPanels = [$('#auth-dialog'), $('#register-dialog')];
+function showAuthPanel(panel) {
+  for (const other of authPanels) {
+    if (other !== panel) other.close();
+    other.hidden = other !== panel;
+  }
+  $('#tab-login').setAttribute('aria-selected', String(panel.id === 'auth-dialog'));
+  $('#tab-register').setAttribute('aria-selected', String(panel.id === 'register-dialog'));
+  panel.dataset.open = 'true';
+  if (!$('#auth-entry').hidden) panel.querySelector('input:not([type=hidden])')?.focus();
+}
+for (const panel of authPanels) {
+  panel.showModal = () => showAuthPanel(panel);
+  panel.close = () => {
+    if (panel.dataset.open !== 'true') return;
+    panel.dataset.open = 'false';
+    panel.dispatchEvent(new Event('close'));
+  };
+}
+$('#auth-dialog').dataset.open = 'true';
+$('#tab-login').onclick = () => $('#auth-dialog').showModal();
+for (const toggle of document.querySelectorAll('.pw-toggle')) {
+  toggle.onclick = () => {
+    const input = toggle.previousElementSibling, show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    toggle.dataset.shown = show ? 'true' : 'false';
+    const label = show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+  };
+}
+$('#open-verification').onclick = () => {
+  if (typeof window.openEmailVerification === 'function') window.openEmailVerification($('#auth-form').elements.email.value.trim());
+};
+for (const trigger of document.querySelectorAll('[data-auth-goto]')) {
+  trigger.addEventListener('click', () => {
+    const mode = trigger.getAttribute('data-auth-goto');
+    if (mode === 'register') { if (!registering) openRegister(); }
+    else $('#auth-dialog').showModal();
+  });
+}
 $('#account-button').onclick = () => {
   if (!state.user) { $('#auth-dialog').showModal(); return; }
   $('#profile-name').textContent = state.user.full_name; $('#profile-email').textContent = state.user.email; $('#account-dialog').showModal();
@@ -315,6 +372,7 @@ document.getElementById('auth-form').addEventListener('submit', async function (
     loginForm.reset();
     document.getElementById('auth-dialog').close();
     load(auth.user);
+    $('#account-button').focus();
   } catch (error) {
     // Hiện lỗi ngay trên form để người dùng có thể thử lại.
     loginError.textContent = error.message;
@@ -332,14 +390,12 @@ function openRegister() {
   $('#register-fields').hidden = false; $('#register-submit').hidden = false; $('#register-verify-button').hidden = true;
   $('#register-dialog').showModal();
 }
-$('#register-button').onclick = $('#auth-register-button').onclick = openRegister;
-$('#close-register').onclick = () => { if (!registering) $('#register-dialog').close(); };
-$('#register-dialog').addEventListener('cancel', event => { if (registering) event.preventDefault(); });
+$('#tab-register').onclick = $('#auth-register-button').onclick = () => { if (!registering) openRegister(); };
 $('#register-verify-button').onclick = () => {
   if (typeof window.openEmailVerification === 'function') window.openEmailVerification($('#auth-form').elements.email.value);
   else window.location.assign('/verify-email');
 };
-$('#register-login-button').onclick = () => { $('#register-dialog').close(); $('#auth-dialog').showModal(); };
+$('#register-login-button').onclick = () => { if (!registering) $('#auth-dialog').showModal(); };
 $('#register-form').addEventListener('submit', async event => {
   event.preventDefault(); if (registering) return;
   const fields = event.target.elements;
@@ -351,7 +407,7 @@ $('#register-form').addEventListener('submit', async event => {
   if (password !== fields.confirm_password.value) { showError('Mật khẩu nhập lại chưa khớp.'); fields.confirm_password.focus(); return; }
   registering = true; $('#register-fields').disabled = true;
   $('#register-submit').disabled = true; $('#register-submit').textContent = 'Đang đăng ký…';
-  $('#close-register').disabled = true; $('#register-login-button').disabled = true;
+  $('#register-login-button').disabled = true;
   try {
     const result = await api('/auth/register', { method: 'POST', body: JSON.stringify({ full_name, email, password }) });
     event.target.reset(); $('#register-fields').hidden = true; $('#register-submit').hidden = true;
@@ -362,7 +418,12 @@ $('#register-form').addEventListener('submit', async event => {
   } catch (error) { showError(error.message); }
   finally {
     registering = false; $('#register-fields').disabled = false; $('#register-submit').disabled = false;
-    $('#register-submit').textContent = 'Đăng ký'; $('#close-register').disabled = false; $('#register-login-button').disabled = false;
+    $('#register-submit').textContent = 'Tạo tài khoản'; $('#register-login-button').disabled = false;
   }
 });
-load();
+if (state.token) {
+  $('#auth-entry-actions').hidden = true;
+  $('.auth-tabs').hidden = true;
+  $('#session-check').hidden = false;
+  load();
+}
